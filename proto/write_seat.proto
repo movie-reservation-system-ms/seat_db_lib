@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package seat_service.write;
+
+option go_package = "github.com/movie-reservation-system-ms/seat_db_lib/;seat_model";
+
+import "seat.proto";
+import "google/protobuf/empty.proto";
+
+
+/*
+|--------------------------------------------------------------------------
+| Seat Write Service
+|--------------------------------------------------------------------------
+|
+| Write APIs for seat management system.
+|
+| Responsibilities:
+| - Create seats
+| - Update seats
+| - Delete seats
+|
+|--------------------------------------------------------------------------
+| REST Reference
+|--------------------------------------------------------------------------
+|
+| POST   /screens/{id}/seats
+| PUT    /seats/{id}
+| DELETE /seats/{id}
+|
+|--------------------------------------------------------------------------
+*/
+
+service SeatWriteService {
+
+  /*
+  |--------------------------------------------------------------------------
+  | Create Seat
+  |--------------------------------------------------------------------------
+  |
+  | Create new seat for screen.
+  |
+  | REST:
+  | POST /screens/{id}/seats
+  |
+  */
+  rpc CreateSeat(CreateSeatRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Update Seat
+  |--------------------------------------------------------------------------
+  |
+  | Update seat details.
+  |
+  | REST:
+  | PUT /seats/{id}
+  |
+  */
+  rpc UpdateSeat(UpdateSeatRequest) returns (google.protobuf.Empty);
+
+  /*
+  |--------------------------------------------------------------------------
+  | Delete Seat
+  |--------------------------------------------------------------------------
+  |
+  | Delete seat.
+  |
+  | REST:
+  | DELETE /seats/{id}
+  |
+  */
+  rpc DeleteSeat(DeleteSeatRequest) returns (google.protobuf.Empty);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Create Seat
+|--------------------------------------------------------------------------
+*/
+
+message CreateSeatRequest {
+
+  // Screen identifier
+  string screen_id = 1;
+
+  // Seat row
+  string row = 2;
+
+  // Seat number
+  string number = 3;
+
+  // Seat type
+  //
+  // Example:
+  // REGULAR
+  // PREMIUM
+  // VIP
+  string seat_type = 4;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Update Seat
+|--------------------------------------------------------------------------
+*/
+
+message UpdateSeatRequest {
+
+  // Seat identifier
+  string seat_id = 1;
+
+  // Seat row
+  optional string row = 2;
+
+  // Seat number
+  optional string number = 3;
+
+  // Seat type
+  optional string seat_type = 4;
+
+  // Seat status
+  optional seat_service.model.SeatStatus status = 5;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Delete Seat
+|--------------------------------------------------------------------------
+*/
+
+message DeleteSeatRequest {
+
+  // Seat identifier
+  string seat_id = 1;
+}

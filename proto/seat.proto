@@ -1,0 +1,64 @@
+
+syntax = "proto3";
+
+package seat_service.model;
+
+option go_package = "github.com/movie-reservation-system-ms/seat_db_lib/;seat_model";
+
+import "google/protobuf/timestamp.proto";
+
+/*
+|--------------------------------------------------------------------------
+| Seat Status
+|--------------------------------------------------------------------------
+*/
+enum SeatStatus {
+  SEAT_STATUS_UNSPECIFIED = 0;
+  SEAT_STATUS_AVAILABLE = 1;
+  SEAT_STATUS_BOOKED = 2;
+  SEAT_STATUS_LOCKED = 3;
+  SEAT_STATUS_BLOCKED = 4;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Seat Entity
+|--------------------------------------------------------------------------
+*/
+message Seat {
+
+  // Seat identifier
+  string seat_id = 1;
+
+  // Screen identifier
+  string screen_id = 2;
+
+  // Seat row
+  //
+  // Example:
+  // A
+  string row = 3;
+
+  // Seat number
+  //
+  // Example:
+  // 12
+  string number = 4;
+
+  // Seat type
+  //
+  // Example:
+  // REGULAR
+  // PREMIUM
+  // VIP
+  string seat_type = 5;
+
+  // Current seat status
+  SeatStatus status = 6;
+
+  // Creation timestamp
+  google.protobuf.Timestamp created_at = 7;
+
+  // Update timestamp
+  google.protobuf.Timestamp updated_at = 8;
+}
